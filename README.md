@@ -13,19 +13,35 @@ The model extends Log-SfBM to the multivariate setting through a **co-Hurst matr
 
 For each component $i$, the log-volatility process $\omega_i(t)$ is Gaussian with covariance
 
-$$ \mathrm{Cov}\left(\omega_i(t),\omega_i(t+\tau)\right) = \frac{\lambda_i^2}{2H_i(1-2H_i)} \left[ 1-\left(\frac{|\tau|}{T}\right)^{2H_i} \right] \mathbf{1}_{\{|\tau|<T\}} $$
+$$
+Cov(\omega_i(t),\omega_i(t+\tau))
+=
+\frac{\lambda_i^2}{2H_i(1-2H_i)}
+\left[
+1-\left(\frac{|\tau|}{T}\right)^{2H_i}
+\right]
+\mathbf{1}_{|\tau|<T}
+$$
 
 The multivariate model is characterized by the **co-Hurst matrix**
 
-$$ H = (H_{ij})_{i,j=1}^M $$
+$$
+H=(H_{ij})_{i,j=1}^M
+$$
 
 and the **co-intermittency matrix**
 
-$$ \Lambda = (\Lambda_{ij})_{i,j=1}^M $$
+$$
+\Lambda=(\Lambda_{ij})_{i,j=1}^M
+$$
 
 The diagonal elements satisfy
 
-$$ H_{ii}=H_i, \qquad \Lambda_{ii}=\lambda_i^2 $$
+$$
+H_{ii}=H_i,
+\qquad
+\Lambda_{ii}=\lambda_i^2
+$$
 
 The off-diagonal entries $H_{ij}$ and $\Lambda_{ij}$ control cross-component scaling and intermittency.
 
@@ -33,17 +49,49 @@ The off-diagonal entries $H_{ij}$ and $\Lambda_{ij}$ control cross-component sca
 
 The general cross-covariance kernel used by the Cholesky implementation is
 
-$$ C_{ij}(\tau) = \xi_{ij} \left[ \frac{1}{2H_{ij}} - \frac{1}{H_i+H_j} + \frac{|\tau|}{T} \left( -\frac{1}{2H_{ij}-1} + \frac{1}{H_i+H_j-1} \right) + \left(\frac{|\tau|}{T}\right)^{2H_{ij}} \left( \frac{1}{2H_{ij}-1} - \frac{1}{2H_{ij}} \right) \right] \mathbf{1}_{\{|\tau|\leq T\}} $$
+$$
+C_{ij}(\tau)
+=
+\xi_{ij}
+\left[
+\frac{1}{2H_{ij}}
+-
+\frac{1}{H_i+H_j}
++
+\frac{|\tau|}{T}
+\left(
+-\frac{1}{2H_{ij}-1}
++
+\frac{1}{H_i+H_j-1}
+\right)
++
+\left(\frac{|\tau|}{T}\right)^{2H_{ij}}
+\left(
+\frac{1}{2H_{ij}-1}
+-
+\frac{1}{2H_{ij}}
+\right)
+\right]
+\mathbf{1}_{|\tau|\leq T}
+$$
 
 ### Mean correction
 
 The Gaussian field is mean-corrected according to
 
-$$ \omega_i^c(t) = \omega_i(t) - \frac{\lambda_i^2}{4H_i(1-2H_i)} $$
+$$
+\omega_i^c(t)
+=
+\omega_i(t)
+-
+\frac{\lambda_i^2}{4H_i(1-2H_i)}
+$$
 
 so that
 
-$$ \mathrm{E}\left[\exp\left(\omega_i^c(t)\right)\right] = 1 $$
+$$
+E[\exp(\omega_i^c(t))]=1
+$$
 
 ## Features
 
