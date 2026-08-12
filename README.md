@@ -13,9 +13,7 @@ The model extends Log-SfBM to the multivariate setting through a **co-Hurst matr
 
 For each component $i$, the log-volatility process $\omega_i(t)$ is Gaussian with covariance
 
-$$
-\operatorname{Cov}\left(\omega_i(t),\omega_i(t+\tau)\right)
-=
+$$\operatorname{Cov}\left(\omega_i(t),\omega_i(t+\tau)\right) =
 \frac{\lambda_i^2}{2H_i(1-2H_i)}
 \left[
 1-\left(\frac{|\tau|}{T}\right)^{2H_i}
@@ -49,10 +47,7 @@ The off-diagonal entries $H_{ij}$ and $\Lambda_{ij}$ control cross-component sca
 
 The general cross-covariance kernel used by the Cholesky implementation is
 
-$$
-\begin{aligned}
-C_{ij}(\tau)
-=
+$$\begin{aligned}C_{ij}(\tau)=
 \xi_{ij}
 \Bigg[
 &\frac{1}{2H_{ij}}
@@ -81,10 +76,7 @@ $$
 The Gaussian field is mean-corrected according to
 
 $$
-\omega_i^c(t)
-=
-\omega_i(t)
--
+\omega_i^c(t)=\omega_i(t)-
 \frac{\lambda_i^2}{4H_i(1-2H_i)},
 $$
 
