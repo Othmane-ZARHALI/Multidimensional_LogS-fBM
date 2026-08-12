@@ -7,87 +7,90 @@ Python implementation of the **multivariate Log-SfBM (mLog-SfBM)** model introdu
 > O. Zarhali, E. Bacry and J.-F. Muzy,  
 > *From rough to multifractal multidimensional volatility: A multidimensional Log S-fBM model*, 2026.
 
-The model extends Log-SfBM to the multivariate setting through a **co-Hurst matrix** \(H\) and a **co-intermittency matrix** \(\Lambda\), allowing marginal and cross-sectional rough/multifractal dynamics.
+The model extends Log-SfBM to the multivariate setting through a **co-Hurst matrix** $H$ and a **co-intermittency matrix** $\Lambda$, allowing marginal and cross-sectional rough/multifractal dynamics.
 
 ## Model
 
-For each component \(i\), the log-volatility process \(\omega_i(t)\) is Gaussian with covariance
+For each component $i$, the log-volatility process $\omega_i(t)$ is Gaussian with covariance
 
-\[
+$$
 C_{ii}(\tau)
 =
-\frac{\lambda_i^2}
-{2H_i(1-2H_i)}
+\frac{\lambda_i^2}{2H_i(1-2H_i)}
 \left[
 1-\left(\frac{|\tau|}{T}\right)^{2H_i}
 \right]
 \mathbf{1}_{|\tau|<T}.
-\]
+$$
 
 The multivariate model is characterized by
 
-\[
+$$
 H=(H_{ij})_{i,j=1}^M,
 \qquad
 \Lambda=(\Lambda_{ij})_{i,j=1}^M,
-\]
+$$
 
 where
 
-\[
+$$
 H_{ii}=H_i,
 \qquad
-\Lambda_{ii}=\lambda_i^2,
-\]
+\Lambda_{ii}=\lambda_i^2.
+$$
 
-and the off-diagonal entries \(H_{ij}\) and \(\Lambda_{ij}\) control cross-component scaling and intermittency.
+The off-diagonal entries $H_{ij}$ and $\Lambda_{ij}$ control cross-component scaling and intermittency.
 
 The general cross-covariance kernel used by the Cholesky implementation is
 
-\[
+$$
+\begin{aligned}
 K_{ij}(\tau)
 =
 \xi_{ij}
-\left[
-\frac{1}{2H_{ij}}
+\Bigg[
+&\frac{1}{2H_{ij}}
 -\frac{1}{H_i+H_j}
-+
+\\
+&+
 \frac{|\tau|}{T}
 \left(
 -\frac{1}{2H_{ij}-1}
 +\frac{1}{H_i+H_j-1}
 \right)
-+
+\\
+&+
 \left(\frac{|\tau|}{T}\right)^{2H_{ij}}
 \left(
 \frac{1}{2H_{ij}-1}
 -\frac{1}{2H_{ij}}
 \right)
-\right]
-\mathbf 1_{|\tau|\le T}.
-\]
+\Bigg]
+\mathbf{1}_{|\tau|\leq T}.
+\end{aligned}
+$$
 
 The Gaussian field is mean-corrected according to
 
-\[
+$$
 \omega_i^{\,c}(t)
 =
 \omega_i(t)
 -
 \frac{\lambda_i^2}{4H_i(1-2H_i)},
-\]
+$$
 
 so that
 
-\[
-\mathbb E[e^{\omega_i^{\,c}(t)}]=1.
-\]
+$$
+\mathbb{E}\left[e^{\omega_i^{\,c}(t)}\right]=1.
+$$
 
 ## Features
 
 - Multidimensional Log-SfBM simulation
-- FFT spectral simulation for \(M=2\)
-- Cholesky simulation for arbitrary \(M\)
+- FFT spectral simulation for $M=2$
+- Cholesky simulation for arbitrary $M$
 - Theoretical covariance kernels
 - MRM and MRW volatility simulations
 - Empirical covariance diagnostics
