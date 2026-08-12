@@ -7,31 +7,35 @@ Python implementation of the **multivariate Log-SfBM (mLog-SfBM)** model introdu
 > O. Zarhali, E. Bacry and J.-F. Muzy,  
 > *From rough to multifractal multidimensional volatility: A multidimensional Log S-fBM model*, 2026.
 
-The model extends Log-SfBM to the multivariate setting through a **co-Hurst matrix** $H$ and a **co-intermittency matrix** $\Lambda$, allowing marginal and cross-sectional rough/multifractal dynamics.
+The model extends Log-SfBM to the multivariate setting through a **co-Hurst matrix** $H$ and a **co-intermittency matrix** $\Lambda$, allowing marginal and cross-sectional rough and multifractal dynamics.
 
 ## Model
 
 For each component $i$, the log-volatility process $\omega_i(t)$ is Gaussian with covariance
 
 $$
-C_{ii}(\tau)
+\operatorname{Cov}\left(\omega_i(t),\omega_i(t+\tau)\right)
 =
 \frac{\lambda_i^2}{2H_i(1-2H_i)}
 \left[
 1-\left(\frac{|\tau|}{T}\right)^{2H_i}
 \right]
-\mathbf{1}_{|\tau|<T}.
+\mathbf{1}_{\{|\tau|<T\}}
 $$
 
-The multivariate model is characterized by
+The multivariate model is characterized by the **co-Hurst matrix**
 
 $$
-H=(H_{ij})_{i,j=1}^M,
-\qquad
-\Lambda=(\Lambda_{ij})_{i,j=1}^M,
+H = (H_{ij})_{i,j=1}^M
 $$
 
-where
+and the **co-intermittency matrix**
+
+$$
+\Lambda = (\Lambda_{ij})_{i,j=1}^M.
+$$
+
+The diagonal elements satisfy
 
 $$
 H_{ii}=H_i,
@@ -41,11 +45,13 @@ $$
 
 The off-diagonal entries $H_{ij}$ and $\Lambda_{ij}$ control cross-component scaling and intermittency.
 
+### Cross-covariance kernel
+
 The general cross-covariance kernel used by the Cholesky implementation is
 
 $$
 \begin{aligned}
-K_{ij}(\tau)
+C_{ij}(\tau)
 =
 \xi_{ij}
 \Bigg[
@@ -66,14 +72,16 @@ K_{ij}(\tau)
 -\frac{1}{2H_{ij}}
 \right)
 \Bigg]
-\mathbf{1}_{|\tau|\leq T}.
+\mathbf{1}_{\{|\tau|\leq T\}}.
 \end{aligned}
 $$
+
+### Mean correction
 
 The Gaussian field is mean-corrected according to
 
 $$
-\omega_i^{\,c}(t)
+\omega_i^c(t)
 =
 \omega_i(t)
 -
@@ -83,7 +91,7 @@ $$
 so that
 
 $$
-\mathbb{E}\left[e^{\omega_i^{\,c}(t)}\right]=1.
+\mathbb{E}\left[e^{\omega_i^c(t)}\right]=1.
 $$
 
 ## Features
