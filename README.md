@@ -87,6 +87,83 @@ $$
 \frac{\lambda_i^2}{4H_i(1-2H_i)}.
 $$
 
+so that
+
+$$
+\mathrm{E}\left[\exp\left(\omega_i^c(t)\right)\right]
+=
+1.
+$$
+
+## Features
+
+- Multidimensional Log-SfBM simulation
+- FFT spectral simulation for $M=2$
+- Cholesky simulation for arbitrary $M$
+- Theoretical covariance kernels
+- MRM and MRW volatility simulations
+- Empirical covariance diagnostics
+- Simulation tools for GMM calibration
+
+## Quick start
+
+```python
+import numpy as np
+from mLogSfBM_Model.mLogSfBM_Class import mLogSfBM
+
+H = np.array([
+    [0.10, 0.15],
+    [0.15, 0.10]
+])
+
+Lambda = np.array([
+    [0.02, 0.015],
+    [0.015, 0.02]
+])
+
+model = mLogSfBM(
+    coH_list=H,
+    lambda_i_j=Lambda,
+    T=1000,
+    N=1024
+)
+
+paths = model.simulate_paths("spectral")=
+\xi_{ij}
+\left[
+\frac{1}{2H_{ij}}
+-
+\frac{1}{H_i+H_j}
++
+\frac{|\tau|}{T}
+\left(
+-\frac{1}{2H_{ij}-1}
++
+\frac{1}{H_i+H_j-1}
+\right)
++
+\left(\frac{|\tau|}{T}\right)^{2H_{ij}}
+\left(
+\frac{1}{2H_{ij}-1}
+-
+\frac{1}{2H_{ij}}
+\right)
+\right]
+\mathbf{1}_{\{|\tau|\leq T\}}.
+$$
+
+### Mean correction
+
+The Gaussian field is mean-corrected according to
+
+$$
+\omega_i^c(t)
+=
+\omega_i(t)
+-
+\frac{\lambda_i^2}{4H_i(1-2H_i)}.
+$$
+
 This normalization gives
 
 $$
